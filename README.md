@@ -40,3 +40,19 @@ Internal agency CRM for **Weblivo Studio** — built with the MERN stack (MongoD
   ```bash
   npm run build
   ```
+
+## Deploying to Render
+
+### Backend (Render Web Service)
+- **Root Directory**: `server`
+- **Build Command**: `npm install && npm run build`
+- **Start Command**: `npm start`
+- **Health Check Path**: `/health`
+- **Environment Variables**: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN` (comma-separated if needed, e.g. `https://your-frontend.onrender.com`), plus `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` if running `npm run seed:admin` in Render Shell.
+
+### Frontend (Render Static Site or Vercel)
+- **Root Directory**: `client`
+- **Build Command**: `npm install && npm run build`
+- **Publish Directory**: `dist`
+- **Environment Variables**: `VITE_API_URL=https://your-render-api.onrender.com`
+
